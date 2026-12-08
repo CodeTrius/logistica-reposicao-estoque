@@ -9,6 +9,14 @@ import pandas as pd
 
 
 def simulate(demand, rate, lead, weekly):
+    if len(demand) == 0:
+        raise ValueError("A demanda deve conter ao menos um dia.")
+    if isinstance(lead, bool) or not isinstance(lead, int) or lead < 1:
+        raise ValueError("O prazo deve ser um número inteiro positivo de dias.")
+    if not math.isfinite(rate) or rate < 0:
+        raise ValueError("A taxa de demanda deve ser finita e não negativa.")
+    if any(not math.isfinite(q) or q < 0 or int(q) != q for q in demand):
+        raise ValueError("A demanda diária deve conter quantidades inteiras não negativas.")
     initial = math.ceil(rate * (lead + 7))
     threshold = math.ceil(rate * lead)
     inventory = initial
